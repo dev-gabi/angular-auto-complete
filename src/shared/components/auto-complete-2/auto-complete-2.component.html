@@ -1,0 +1,12 @@
+<div appClickOutside (clickOutside)="onClickOutside()">
+    <input type="text" [value]="value()" (input)="onInput($event)" (focus)="showList = true" />
+    @if(showList){
+
+    <ul>
+        @if(list().length > 0){
+        @for(item of list();track item){
+        <li (click)="onSelectValue(item)">{{ item }}</li>
+        } }
+    </ul>
+    }
+</div>

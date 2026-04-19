@@ -1,0 +1,30 @@
+<p>auto complete examples</p>
+<p>{{ data()?.quote }}</p>
+@let control = form.controls[formConst.controlNames.autoComplete];
+<div>
+
+  <form [formGroup]="form">
+    <span>************option 1************</span>
+    <h2>Subscribe to value changes to update cities from parent component</h2>
+    @if(cities() && cities()!.length > 0){
+    <label>{{ formConst.labels.autoComplete }}:</label>
+    <app-auto-complete [list]="cities()!" [formControlName]="formConst.controlNames.autoComplete"></app-auto-complete>
+    @if(control.errors?.['required'] && control.touched){
+    <span>City is mandatory</span>
+
+    } }
+    <span>************option 1 end ************</span><br/>
+
+    <span>************option 2************</span>
+    <h2>Pass a function to handle cities list update inside auto-complete component</h2>
+    <app-auto-complete-2 [updateList]="handleCitiesListUpdate" [initList]="initCitiesList"
+      [(selectedValue)]="selectedCity"></app-auto-complete-2>
+      <br/>
+      @if(selectedCity().length > 0){
+        <span>option 2:Parent component city value passed from child component: {{ selectedCity() }}</span>   <br/>
+        }
+    <span>************option 2 end ************</span><br/>
+  </form>
+</div>
+
+<button (click)="onNextStep()">next</button>

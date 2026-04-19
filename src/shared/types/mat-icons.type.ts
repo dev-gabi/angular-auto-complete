@@ -1,0 +1,1 @@
+export type matIcons = 'face' | 'access_alarm';
